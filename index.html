@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stunning Rent a Car</title>
+<meta name="claude:search" content="Sitio web de una empresa de alquiler de vehículos en República Dominicana, con la flota de SUVs y autos de lujo, precios por día en dólares y días mínimos. El visitante consulta desde un buscador en la portada o filtra la flota, ve pasajeros, precio y días mínimos de cada vehículo, lee preguntas frecuentes y envía la reserva por WhatsApp. Diseño oscuro en negro, rojo y plateado con fotos de cada auto. Car rental website, rent a car, catálogo de autos.">
+<meta name="description" content="Alquiler de SUVs y vehículos de lujo en República Dominicana: Mercedes-AMG, G 63, Escalade, Tahoe, Highlander, CR-V y más. Reserva por WhatsApp.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preload" as="image" href="img/g63-negra.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,500;0,700;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#151518;--line:#2a2a30;--ink:#f3f3f4;--mute:#a9abb2;--silver:#d4d6db;--red:#e3141f;--red2:#b30d16}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Saira,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+button,a,select,input,textarea,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--ink);color:#0b0b0c;padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,.btn{font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.red,button.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover,button.red:hover{background:var(--red2)}
+.btn:hover,button:hover{border-color:var(--silver)}
+.btn.red:active,button:active{transform:translateY(1px)}
+.tabs button[aria-pressed=true]:hover{border-color:var(--ink)}
+.faq summary:hover{color:#fff}
+:focus-visible{outline:3px solid var(--silver);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:italic 800 20px Saira,sans-serif;margin-right:auto}
+nav .logo img{width:52px;height:46px;object-fit:cover;border-radius:8px}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;color:var(--mute);font-weight:500}
+nav .links a:hover{color:var(--ink)}
+#lang{min-height:40px;padding:0 14px}
+@media(max-width:760px){nav .links{display:none}nav .logo span{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(88vh,760px);border-bottom:1px solid var(--line)}
+.hero .text{padding:clamp(36px,6vw,80px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px;background:linear-gradient(160deg,#141416,#0b0b0c 60%)}
+.hero h1{font-size:clamp(42px,6.2vw,76px);font-style:italic;font-weight:800}
+.hero h1 b{display:block;color:var(--red);font-style:normal;font-weight:700;font-size:.42em;letter-spacing:.02em;margin-top:8px}
+.hero p{color:var(--mute);font-size:18px;max-width:34em;margin:0}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:8px}
+.hero .facts div{font:700 30px Saira,sans-serif}
+.hero .facts small{display:block;font:500 14px Inter,sans-serif;color:var(--mute)}
+.hero figure{margin:0;position:relative;overflow:hidden;background:#000}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero figure figcaption{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.7);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.hero figure figcaption b{color:var(--red)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero figure{height:56vh;order:-1}}
+
+/* fleet */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:26px}
+.head p{color:var(--mute);margin:8px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#0b0b0c;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;background:#000;scrollbar-width:none}
+.pics::-webkit-scrollbar{display:none}
+.pics img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.pics .none{flex:0 0 100%;display:grid;place-items:center;align-content:center;gap:10px;color:var(--mute);font-size:14px;background:radial-gradient(circle at 50% 40%,#2a0d10,#0b0b0c 70%)}
+.pics .none img{width:46%;height:auto;flex:none;border-radius:10px;opacity:.85}
+.pw{position:relative}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}
+.dots i.on{background:#fff}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:rgba(0,0,0,.55);border:0;font-size:20px}
+.arr.l{left:8px}.arr.r{right:8px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:23px;font-weight:700}
+.tag{font-size:13px;color:var(--silver);border:1px solid var(--line);border-radius:999px;padding:2px 10px;align-self:flex-start}
+.row{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px}
+.price,.facts div{font-variant-numeric:tabular-nums}
+.price{font:700 30px Saira,sans-serif;line-height:1}
+.price small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-bottom:4px}
+.min{color:var(--mute);font-size:14px}
+.card .btn{min-height:44px;padding:0 16px}
+
+/* how */
+.how{background:var(--red);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin-top:30px}
+.steps div{border-top:2px solid rgba(255,255,255,.55);padding-top:16px}
+.steps b{display:block;font:700 22px Saira,sans-serif;margin-bottom:6px}
+.steps p{margin:0;opacity:.92}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.book{grid-template-columns:1fr}}
+form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0b0c;color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.sum{background:#0b0b0c;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;white-space:pre-wrap;color:var(--silver)}
+.warn{color:#ff8a8f;font-size:14px;min-height:1em;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.side h2{margin-bottom:14px}
+.side p{color:var(--mute)}
+.side ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.side li{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.side li svg{flex:none;width:22px;height:22px;fill:var(--red)}
+.side li span{color:var(--mute);font-size:14px;display:block}
+
+/* quick search */
+.quick{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;max-width:640px}
+.quick label{font-size:13px;color:var(--mute);font-weight:500}
+.quick .go{grid-column:1/-1}
+@media(max-width:520px){.quick{grid-template-columns:1fr 1fr}.quick label:first-child{grid-column:1/-1}}
+.seats{color:var(--silver);font-size:14px;font-weight:600}
+/* faq + info */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:600;min-height:54px;display:flex;align-items:center}
+.faq details p{margin:0 0 16px;color:var(--mute)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:26px}
+.info > div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.info h3{font-size:22px;margin-bottom:10px}
+.info ul{margin:0;padding-left:18px;color:var(--mute)}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.float svg{width:30px;height:30px;fill:#fff}
+.float:hover{transform:scale(1.06)}
+@media(prefers-reduced-motion:no-preference){.float{transition:transform .15s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#flota" data-i="skip">Saltar a la flota</a>
+
+<nav><div class="wrap">
+  <a class="logo" href="#inicio"><img src="img/logo.jpg" alt="Stunning Rent a Car" width="707" height="645"><span translate="no">Stunning Rent a Car</span></a>
+  <div class="links"><a href="#flota" data-i="navFleet">Flota</a><a href="#como" data-i="navHow">Cómo funciona</a><a href="#info" data-i="navFaq">Preguntas</a><a href="#reservar" data-i="navBook">Reservar</a></div>
+  <button id="lang" type="button" aria-label="Change language">EN</button>
+</div></nav>
+
+<header class="hero" id="inicio">
+  <div class="text">
+    <h1><span translate="no">Stunning Rent a Car</span><b data-i="heroSub">Alquiler de SUVs y vehículos de lujo en República Dominicana, con entrega en todos los aeropuertos</b></h1>
+    <p data-i="heroP">Desde una Honda CR-V para el día a día hasta una Mercedes-AMG G 63. Elegí el vehículo, las fechas y reservá por WhatsApp.</p>
+    <div class="cta">
+      <a class="btn red" href="#flota" data-i="heroBtn">Ver la flota</a>
+      <a class="btn wa" target="_blank" rel="noopener" data-i="heroWa">Escribir por WhatsApp</a>
+    </div>
+    <form class="quick" id="q" novalidate>
+      <label for="qcar"><span data-i="lCar">Vehículo</span><select id="qcar" name="vehiculo"></select></label>
+      <label for="qd1"><span data-i="lFrom">Recogida</span><input type="date" id="qd1" name="recogida" autocomplete="off"></label>
+      <label for="qd2"><span data-i="lTo">Devolución</span><input type="date" id="qd2" name="devolucion" autocomplete="off"></label>
+      <p class="warn go" id="qwarn" aria-live="polite"></p>
+      <a class="btn red go" id="qsend" target="_blank" rel="noopener" data-i="qBtn">Consultar disponibilidad por WhatsApp</a>
+    </form>
+    <div class="facts">
+      <div><span id="nModels">22</span><small data-i="fModels">modelos</small></div>
+      <div>US$55<small data-i="fFrom">desde, por día</small></div>
+      <div><span data-i="fRowsN">3 filas</span><small data-i="fRows">SUVs para familias y grupos</small></div>
+    </div>
+  </div>
+  <figure><img src="img/g63-negra.jpg" alt="Mercedes-AMG G 63 negra" width="862" height="1100" fetchpriority="high"><figcaption>Mercedes-AMG G 63 · <b>US$699</b> <span data-i="perDay">/ día</span></figcaption></figure>
+</header>
+
+<main id="main">
+<section class="band" id="flota"><div class="wrap">
+  <div class="head">
+    <div><h2 data-i="fleetT">Nuestra flota</h2><p data-i="fleetP">Precios por día en dólares. Deslizá las fotos de cada vehículo.</p></div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-c="all" aria-pressed="true" data-i="tAll">Todos</button>
+      <button type="button" data-c="lux" aria-pressed="false" data-i="tLux">Lujo</button>
+      <button type="button" data-c="row3" aria-pressed="false" data-i="tRow3">3 filas</button>
+      <button type="button" data-c="suv" aria-pressed="false" data-i="tSuv">SUV</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band how" id="como"><div class="wrap">
+  <h2 data-i="howT">Cómo reservar</h2>
+  <div class="steps">
+    <div><b data-i="s1">Elegí el vehículo</b><p data-i="s1p">Mirá la flota y tocá «Reservar» en el que te guste.</p></div>
+    <div><b data-i="s2">Poné las fechas</b><p data-i="s2p">Indicá cuándo lo recogés y cuándo lo devolvés. Algunos modelos piden un mínimo de días.</p></div>
+    <div><b data-i="s3">Envialo por WhatsApp</b><p data-i="s3p">Se abre WhatsApp con el mensaje listo. Te confirmamos disponibilidad y precio final.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="info"><div class="wrap">
+  <h2 data-i="faqT">Preguntas frecuentes</h2>
+  <div class="faq" id="faq" style="margin-top:22px"></div>
+  <div class="info" id="extra"></div>
+</div></section>
+
+<section class="band" id="reservar"><div class="wrap book">
+  <form id="f" novalidate>
+    <label for="car"><span data-i="lCar">Vehículo</span><select id="car" name="vehiculo"></select></label>
+    <div class="two">
+      <label for="d1"><span data-i="lFrom">Recogida</span><input type="date" id="d1" name="recogida" autocomplete="off"></label>
+      <label for="d2"><span data-i="lTo">Devolución</span><input type="date" id="d2" name="devolucion" autocomplete="off"></label>
+    </div>
+    <label for="nm"><span data-i="lName">Tu nombre</span><input id="nm" name="nombre" autocomplete="name"></label>
+    <label for="nt"><span data-i="lNote">Comentario (opcional)</span><textarea id="nt" name="comentario" autocomplete="off" rows="2"></textarea></label>
+    <p class="warn" id="warn" aria-live="polite"></p>
+    <div class="sum" id="sum" aria-live="polite"></div>
+    <div class="acts">
+      <a class="btn red" id="send" target="_blank" rel="noopener" data-i="send">Enviar por WhatsApp</a>
+      <button type="button" id="copy" data-i="copy">Copiar mensaje</button>
+    </div>
+  </form>
+  <div class="side">
+    <h2 data-i="contactT">Reservá o consultá</h2>
+    <p data-i="contactP">Respondemos por WhatsApp. El precio final y la disponibilidad se confirman al reservar.</p>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg><div><a class="wa" target="_blank" rel="noopener">+1 646-944-9916</a><span>WhatsApp</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v.5l7 4.5 7-4.5V7l-7 4.4z"/></svg><div><a href="mailto:ceo@stunningrentcar.com">ceo@stunningrentcar.com</a><span>Email</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg><div><a href="https://instagram.com/stunningrentcar" target="_blank" rel="noopener">@Stunningrentcar</a><span>Instagram</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+  <span>© Stunning Rent a Car · stunningrentcar.com</span>
+  <span data-i="foot">Precios por día en US$, sujetos a disponibilidad.</span>
+</div></footer>
+
+<a class="float wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+{
+const WA = '16469449916';
+const DIMS = {"changan-2026-roja":[592,712],"gle43-blanca":[592,712],"tesla-x":[825,1100],"highlander-2023-blanca":[1100,827],"changan-2026-3filas-gris":[480,360],"sorento-maletero":[825,1100],"gle-coupe-mate-blanca":[824,1100],"crv-2025-roja":[721,1100],"grand-cherokee-blanca":[833,1100],"changan-2026-gris":[592,712],"gle53-blanca-2":[1100,825],"crv-rojo-vino":[852,1100],"wrangler-azul":[1100,825],"gle53-coupe-gris":[839,1100],"crv-2025-gris":[639,1100],"grand-cherokee-srt":[920,1100],"range-rover-blanca":[592,712],"sorento-blanca":[825,1100],"tahoe-hc":[747,1100],"crv-2020-gris":[940,1100],"crv-2025-blanca":[802,1100],"g63-negra":[862,1100],"tahoe-hc-2026":[931,1100],"gle-par-noche":[1100,825],"crv-2025-azul":[809,1100],"gle-coupe-blanca":[768,1024],"gle53-blanca":[825,1100],"logo":[707,645],"g63-local":[841,1100],"escalade-negra":[858,1100],"grand-cherokee-negra":[847,1100],"odyssey-2018":[1100,828],"highlander-2018":[873,1100],"gle-coupe-mate-gris":[947,1100],"gladiator":[576,1024],"highlander-2022-azul":[817,1100],"gle53-coupe-negra":[815,1100],"tesla-x-puertas":[619,1100],"highlander-2022-negra":[886,1100],"hyundai-12-pasajeros":[850,1026],"crv-2025-negra":[773,1100],"changan-2026-blanca":[592,712],"gle-coupe-mate-negra":[862,1100],"4runner-negra":[674,1100],"crv-2021-blanca":[782,1100]};
+const wh = i => DIMS[i] ? `width="${DIMS[i][0]}" height="${DIMS[i][1]}"` : '';
+
+// Flota agrupada desde el catálogo de WhatsApp Business. price: precio por día más bajo (US$), null = consultar. min: [mín, máx] días mínimos.
+const cars = [
+  {id:'g63', seats:5, n:'Mercedes-AMG G 63', c:'lux', price:699, min:[3,3], img:['g63-negra','g63-local']},
+  {id:'escalade', seats:7, n:'Cadillac Escalade', c:'lux', price:350, min:[3,5], img:['escalade-negra']},
+  {id:'tahoe', seats:7, n:'Chevrolet Tahoe High Country', c:'lux', price:320, min:[5,5], img:['tahoe-hc-2026','tahoe-hc']},
+  {id:'glecoupe', seats:5, n:'Mercedes-AMG GLE 53 Coupé', c:'lux', price:250, min:[3,7], img:['gle-coupe-mate-gris','gle-coupe-mate-negra','gle-coupe-mate-blanca','gle53-coupe-negra','gle-coupe-blanca','gle53-coupe-gris']},
+  {id:'gle53', seats:5, n:'Mercedes-AMG GLE 53', c:'lux', price:250, min:[3,5], img:['gle53-blanca','gle53-blanca-2']},
+  {id:'gle43', seats:5, n:'Mercedes-AMG GLE 43', c:'lux', price:220, min:null, img:['gle43-blanca']},
+  {id:'rrsport', seats:5, n:'Range Rover Sport', c:'lux', price:250, min:[3,3], img:['range-rover-blanca']},
+  {id:'gladiator', seats:5, n:'Jeep Gladiator Rubicon', c:'lux', price:250, min:[5,5], img:['gladiator']},
+  {id:'srt', seats:5, n:'Jeep Grand Cherokee SRT', c:'lux', price:220, min:[3,3], img:['grand-cherokee-srt']},
+  {id:'teslax', seats:6, n:'Tesla Model X', c:'lux', price:null, min:null, img:['tesla-x-puertas','tesla-x']},
+  {id:'wrangler', seats:5, n:'Jeep Wrangler Rubicon', c:'suv', price:null, min:null, img:['wrangler-azul']},
+  {id:'staria', seats:12, n:'Hyundai · 12 pasajeros', c:'row3', price:220, min:[3,3], img:['hyundai-12-pasajeros']},
+  {id:'highlander', seats:7, n:'Toyota Highlander', c:'row3', price:90, min:[5,5], img:['highlander-2022-azul','highlander-2023-blanca','highlander-2022-negra','highlander-2018']},
+  {id:'4runner', seats:7, n:'Toyota 4Runner', c:'row3', price:116, min:null, img:['4runner-negra']},
+  {id:'changan3', seats:7, n:'Changan 2026 · 3 filas', c:'row3', price:120, min:null, img:['changan-2026-gris']},
+  {id:'sorento', seats:7, n:'Kia Sorento', c:'row3', price:90, min:null, img:['sorento-blanca','sorento-maletero']},
+  {id:'odyssey', seats:8, n:'Honda Odyssey', c:'row3', price:85, min:null, img:['odyssey-2018']},
+  {id:'gc', seats:5, n:'Jeep Grand Cherokee', c:'suv', price:97, min:[3,5], img:['grand-cherokee-negra','grand-cherokee-blanca']},
+  {id:'crvnew', seats:5, n:'Honda CR-V 2024–2026', c:'suv', price:95, min:[3,5], img:['crv-2025-gris','crv-2025-negra','crv-2025-azul','crv-2025-roja','crv-2025-blanca']},
+  {id:'changan', seats:5, n:'Changan 2026', c:'suv', price:95, min:null, img:['changan-2026-blanca','changan-2026-roja']},
+  {id:'crv', seats:5, n:'Honda CR-V 2020–2022', c:'suv', price:65, min:[3,5], img:['crv-2021-blanca','crv-2020-gris']},
+  {id:'crvtour', seats:5, n:'Honda CR-V Touring', c:'suv', price:55, min:[5,5], img:['crv-rojo-vino']}
+];
+
+// Datos del negocio pendientes de confirmar. Cada bloque aparece en la web solo cuando tiene datos.
+const INFO = {
+  address: {es:'Entregamos y recogemos el vehículo en todos los aeropuertos del país.', en:'We deliver and pick up your vehicle at every airport in the country.'},
+  airports: ['Las Américas (SDQ), Santo Domingo','Punta Cana (PUJ)','Cibao (STI), Santiago','Gregorio Luperón (POP), Puerto Plata','La Romana (LRM)','El Catey (AZS), Samaná','La Isabela (JBQ), Santo Domingo'],
+  mapsUrl: null,      // link de Google Maps
+  reviewsUrl: null,   // link a las reseñas de Google
+  services: [{es:'Entrega y recogida del vehículo en todos los aeropuertos del país', en:'Vehicle delivery and pick-up at every airport in the country'},{es:'Seguro full', en:'Full insurance'},{es:'Asistencia 24/7', en:'24/7 roadside assistance'}],
+  req: []             // ej. [{es:'Edad mínima: 25 años', en:'Minimum age: 25'}]
+};
+
+const T = {
+  es:{navFleet:'Flota',navHow:'Cómo funciona',navBook:'Reservar',skip:'Saltar a la flota',prev:'Foto anterior',next:'Foto siguiente',langL:'Ver en inglés',navFaq:'Preguntas',heroSub:'Alquiler de SUVs y vehículos de lujo en República Dominicana, con entrega en todos los aeropuertos',heroP:'Desde una Honda CR-V para el día a día hasta una Mercedes-AMG G 63. Elegí el vehículo, las fechas y reservá por WhatsApp.',heroBtn:'Ver la flota',heroWa:'Escribir por WhatsApp',qBtn:'Consultar disponibilidad por WhatsApp',faqT:'Preguntas frecuentes',pax:(n)=>`${n} pasajeros`,reqT:'Requisitos',srvT:'Servicios',locT:'Dónde estamos',revT:'Reseñas',seeMap:'Ver en Google Maps',seeRev:'Leer reseñas en Google',
+    faq:[['¿Cómo reservo?','Elegí el vehículo y las fechas, y enviá el mensaje por WhatsApp al 646-944-9916. Te confirmamos disponibilidad y precio final.'],['¿Los precios están en dólares?','Sí. Son precios por día en US$, y el precio final se confirma al reservar.'],['¿Hay un mínimo de días?','Depende del modelo: algunos piden entre 3 y 7 días. Lo vas a ver en cada vehículo.'],['¿Tienen SUVs para grupos grandes?','Sí: Highlander, 4Runner, Sorento, Odyssey y Changan de 3 filas, y una van Hyundai de 12 pasajeros.'],['¿Dónde me entregan el auto?','En cualquier aeropuerto del país: te lo entregamos al llegar y lo recogemos ahí mismo.'],['¿Puedo consultar por un modelo que no veo?','Sí, escribinos por WhatsApp y te decimos qué hay disponible.']],fModels:'modelos',fFrom:'desde, por día',fRowsN:'3 filas',fRows:'SUVs para familias y grupos',perDay:'/ día',fleetT:'Nuestra flota',fleetP:'Precios por día en dólares. Deslizá las fotos de cada vehículo.',tAll:'Todos',tLux:'Lujo',tRow3:'3 filas',tSuv:'SUV',howT:'Cómo reservar',s1:'Elegí el vehículo',s1p:'Mirá la flota y tocá «Reservar» en el que te guste.',s2:'Poné las fechas',s2p:'Indicá cuándo lo recogés y cuándo lo devolvés. Algunos modelos piden un mínimo de días.',s3:'Envialo por WhatsApp',s3p:'Se abre WhatsApp con el mensaje listo. Te confirmamos disponibilidad y precio final.',lCar:'Vehículo',lFrom:'Recogida',lTo:'Devolución',lName:'Tu nombre',lNote:'Comentario (opcional)',send:'Enviar por WhatsApp',copy:'Copiar mensaje',copied:'Copiado',contactT:'Reservá o consultá',contactP:'Respondemos por WhatsApp. El precio final y la disponibilidad se confirman al reservar.',foot:'Precios por día en US$, sujetos a disponibilidad.',
+    from:'desde', day:'por día', ask:'Consultar', min:(a,b)=>a===b?`Mínimo ${a} días`:`Mínimo ${a}–${b} días`, noMin:'Sin mínimo indicado', book:'Reservar', photo:'Foto próximamente',
+    cat:{lux:'Lujo',row3:'3 filas',suv:'SUV'}, pick:'Elegí un vehículo',
+    badDates:'La devolución tiene que ser después de la recogida.', short:(n)=>`Este modelo pide mínimo ${n} días.`,
+    msg:(o)=>`Hola Stunning Rent a Car, quiero reservar:\n• Vehículo: ${o.car}\n• Recogida: ${o.d1 || '—'}\n• Devolución: ${o.d2 || '—'}${o.days?` (${o.days} días)`:''}${o.est?`\n• Precio de referencia: desde ${o.est}`:''}\n• Nombre: ${o.nm || '—'}${o.nt?`\n• Comentario: ${o.nt}`:''}`,
+    hello:'Hola Stunning Rent a Car, quiero información para alquilar un vehículo.'},
+  en:{navFleet:'Fleet',navHow:'How it works',navBook:'Book',skip:'Skip to the fleet',prev:'Previous photo',next:'Next photo',langL:'Ver en español',navFaq:'FAQ',heroSub:'SUV and luxury car rental in the Dominican Republic, delivered at every airport',heroP:'From a Honda CR-V for everyday driving to a Mercedes-AMG G 63. Pick the vehicle and dates, then book on WhatsApp.',heroBtn:'See the fleet',heroWa:'Message us on WhatsApp',qBtn:'Check availability on WhatsApp',faqT:'Frequently asked questions',pax:(n)=>`${n} passengers`,reqT:'Requirements',srvT:'Services',locT:'Where we are',revT:'Reviews',seeMap:'Open in Google Maps',seeRev:'Read our Google reviews',
+    faq:[['How do I book?','Pick the vehicle and dates, and send the message on WhatsApp to +1 646-944-9916. We confirm availability and the final price.'],['Are prices in US dollars?','Yes. Prices are per day in US$, and the final price is confirmed when you book.'],['Is there a minimum rental period?','It depends on the model: some require 3 to 7 days. You will see it on each vehicle.'],['Do you have SUVs for large groups?','Yes: 3-row Highlander, 4Runner, Sorento, Odyssey and Changan, plus a 12-passenger Hyundai van.'],['Where do I get the car?','At any airport in the country: we deliver it when you land and pick it up there too.'],['Can I ask about a model I don’t see?','Yes, message us on WhatsApp and we will tell you what is available.']],fModels:'models',fFrom:'from, per day',fRowsN:'3 rows',fRows:'SUVs for families and groups',perDay:'/ day',fleetT:'Our fleet',fleetP:'Daily rates in US dollars. Swipe through each vehicle’s photos.',tAll:'All',tLux:'Luxury',tRow3:'3 rows',tSuv:'SUV',howT:'How to book',s1:'Pick a vehicle',s1p:'Browse the fleet and tap “Book” on the one you like.',s2:'Set your dates',s2p:'Tell us when you pick it up and drop it off. Some models have a minimum number of days.',s3:'Send it on WhatsApp',s3p:'WhatsApp opens with your message ready. We confirm availability and the final price.',lCar:'Vehicle',lFrom:'Pick-up',lTo:'Drop-off',lName:'Your name',lNote:'Comment (optional)',send:'Send on WhatsApp',copy:'Copy message',copied:'Copied',contactT:'Book or ask us',contactP:'We reply on WhatsApp. Final price and availability are confirmed when you book.',foot:'Daily rates in US$, subject to availability.',
+    from:'from', day:'per day', ask:'Ask for price', min:(a,b)=>a===b?`Minimum ${a} days`:`Minimum ${a}–${b} days`, noMin:'No minimum listed', book:'Book', photo:'Photo coming soon',
+    cat:{lux:'Luxury',row3:'3 rows',suv:'SUV'}, pick:'Choose a vehicle',
+    badDates:'Drop-off must be after pick-up.', short:(n)=>`This model requires at least ${n} days.`,
+    msg:(o)=>`Hi Stunning Rent a Car, I’d like to book:\n• Vehicle: ${o.car}\n• Pick-up: ${o.d1 || '—'}\n• Drop-off: ${o.d2 || '—'}${o.days?` (${o.days} days)`:''}${o.est?`\n• Reference price: from ${o.est}`:''}\n• Name: ${o.nm || '—'}${o.nt?`\n• Comment: ${o.nt}`:''}`,
+    hello:'Hi Stunning Rent a Car, I’d like information about renting a vehicle.'}
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang = 'es';
+try { lang = localStorage.getItem('src-lang') || (((navigator.languages && navigator.languages[0]) || navigator.language || 'es').startsWith('es') ? 'es' : 'en'); } catch(e) {}
+let cat = 'all';
+const money = n => new Intl.NumberFormat(lang === 'es' ? 'es-DO' : 'en-US', {style:'currency', currency:'USD', currencyDisplay:'code', maximumFractionDigits:0}).format(n).replace(/USD\s?/, 'US$');
+const wa = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+
+function renderGrid(){
+  const t = T[lang];
+  $('#grid').innerHTML = cars.filter(c => cat==='all' || c.c===cat).map(c => {
+    const pics = c.img.length
+      ? c.img.map(i => `<img src="img/${i}.jpg" alt="${esc(c.n)}" ${wh(i)} loading="lazy" decoding="async">`).join('')
+      : `<div class="none"><img src="img/logo.jpg" alt="" ${wh('logo')} loading="lazy">${t.photo}</div>`;
+    const nav = c.img.length > 1 ? `<button type="button" class="arr l" aria-label="${t.prev}"><span aria-hidden="true">‹</span></button><button type="button" class="arr r" aria-label="${t.next}"><span aria-hidden="true">›</span></button><div class="dots" aria-hidden="true">${c.img.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>` : '';
+    const price = c.price ? `<div class="price"><small>${t.from}</small>${money(c.price)}<small style="display:inline;margin-left:4px">${t.day}</small></div>` : `<div class="price" style="font-size:22px">${t.ask}</div>`;
+    return `<article class="card" data-id="${c.id}">
+      <div class="pw"><div class="pics" tabindex="0" role="group" aria-label="${esc(c.n)}">${pics}</div>${nav}</div>
+      <div class="body"><span class="tag">${t.cat[c.c]}</span><h3>${esc(c.n)}</h3>
+        <div class="seats">${t.pax(c.seats)}</div><div class="min">${c.min ? t.min(c.min[0],c.min[1]) : t.noMin}</div>
+        <div class="row">${price}<button type="button" class="btn red bk">${t.book}</button></div></div></article>`;
+  }).join('');
+  for (const card of document.querySelectorAll('.card')) {
+    const p = card.querySelector('.pics'), dots = [...card.querySelectorAll('.dots i')];
+    const go = d => p.scrollBy({left: d * p.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    card.querySelector('.arr.l')?.addEventListener('click', () => go(-1));
+    card.querySelector('.arr.r')?.addEventListener('click', () => go(1));
+    p.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } });
+    p.addEventListener('scroll', () => { const i = Math.round(p.scrollLeft / p.clientWidth); dots.forEach((d,j)=>d.classList.toggle('on', i===j)); }, {passive:true});
+    card.querySelector('.bk').addEventListener('click', () => { $('#car').value = $('#qcar').value = card.dataset.id; update(); $('#reservar').scrollIntoView(); $('#d1').focus({preventScroll:true}); });
+  }
+}
+
+function fillSelect(){
+  const t = T[lang], v = $('#car').value;
+  $('#car').innerHTML = `<option value="">${t.pick}</option>` + cars.map(c => `<option value="${c.id}">${esc(c.n)}${c.price?` — ${money(c.price)}`:''}</option>`).join('');
+  $('#car').value = v;
+  $('#qcar').innerHTML = $('#car').innerHTML; $('#qcar').value = v;
+}
+
+function renderInfo(){
+  const t = T[lang];
+  $('#faq').innerHTML = t.faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  const box = [];
+  const list = (title, items) => items.length ? `<div><h3>${title}</h3><ul>${items.map(i => `<li>${esc(i[lang] || i.es)}</li>`).join('')}</ul></div>` : '';
+  box.push(list(t.reqT, INFO.req), list(t.srvT, INFO.services));
+  if (INFO.address || INFO.mapsUrl) box.push(`<div><h3>${t.locT}</h3>${INFO.address ? `<p>${esc(INFO.address[lang] || INFO.address.es)}</p>` : ''}${INFO.airports?.length ? `<ul>${INFO.airports.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}${INFO.mapsUrl ? `<a class="btn" href="${esc(INFO.mapsUrl)}" target="_blank" rel="noopener">${t.seeMap}</a>` : ''}</div>`);
+  if (INFO.reviewsUrl) box.push(`<div><h3>${t.revT}</h3><a class="btn" href="${esc(INFO.reviewsUrl)}" target="_blank" rel="noopener">${t.seeRev}</a></div>`);
+  $('#extra').innerHTML = box.join('');
+  $('#extra').hidden = !$('#extra').innerHTML.trim();
+}
+
+function days(){
+  const a = $('#d1').value, b = $('#d2').value;
+  if (!a || !b) return 0;
+  return Math.round((new Date(b+'T12:00') - new Date(a+'T12:00')) / 864e5);
+}
+
+function update(){
+  const t = T[lang], c = cars.find(x => x.id === $('#car').value), n = days();
+  let w = '';
+  if ($('#d1').value && $('#d2').value && n <= 0) w = t.badDates;
+  else if (c && c.min && n > 0 && n < c.min[0]) w = t.short(c.min[0]);
+  $('#warn').textContent = w;
+  $('#qwarn').textContent = w; $('#qwarn').hidden = !w;
+  const text = t.msg({car: c ? c.n : '—', d1: $('#d1').value, d2: $('#d2').value, days: n > 0 ? n : 0, est: c && c.price && n > 0 ? money(c.price * n) : 0, nm: $('#nm').value.trim(), nt: $('#nt').value.trim()});
+  $('#sum').textContent = text;
+  $('#send').href = wa(text);
+  $('#qsend').href = $('#send').href;
+}
+
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem('src-lang', l); } catch(e) {}
+  document.documentElement.lang = l;
+  for (const el of document.querySelectorAll('[data-i]')) { const s = T[l][el.dataset.i]; if (typeof s === 'string') el.textContent = s; }
+  $('#lang').textContent = l === 'es' ? 'EN' : 'ES';
+  $('#lang').setAttribute('aria-label', T[l].langL);
+  for (const a of document.querySelectorAll('a.wa')) a.href = wa(T[l].hello);
+  fillSelect(); renderGrid(); renderInfo(); update();
+}
+
+$('#nModels').textContent = cars.length;
+$('#lang').addEventListener('click', () => setLang(lang === 'es' ? 'en' : 'es'));
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  cat = b.dataset.c;
+  for (const x of document.querySelectorAll('#tabs button')) x.setAttribute('aria-pressed', x === b);
+  renderGrid();
+  history.replaceState(null, '', cat === 'all' ? location.pathname + location.search : '#' + {lux:'lujo',row3:'tres-filas',suv:'suv'}[cat]);
+});
+{ const m = {lujo:'lux','tres-filas':'row3',suv:'suv'}[location.hash.slice(1)]; if (m) { cat = m; for (const x of document.querySelectorAll('#tabs button')) x.setAttribute('aria-pressed', x.dataset.c === m); } }
+for (const id of ['car','d1','d2','nm','nt']) $('#'+id).addEventListener('input', update);
+$('#f').addEventListener('submit', e => e.preventDefault());
+$('#q').addEventListener('submit', e => e.preventDefault());
+for (const [a,b] of [['qcar','car'],['qd1','d1'],['qd2','d2']]) {
+  $('#'+a).addEventListener('input', () => { $('#'+b).value = $('#'+a).value; update(); });
+  $('#'+b).addEventListener('input', () => { $('#'+a).value = $('#'+b).value; });
+}
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#sum').textContent); $('#copy').textContent = T[lang].copied; setTimeout(() => $('#copy').textContent = T[lang].copy, 1600); } catch(e) {}
+});
+{ const d = new Date(), p = x => String(x).padStart(2,'0'); $('#d1').min = $('#d2').min = $('#qd1').min = $('#qd2').min = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; }
+addEventListener('claude:export', e => e.detail.setRows('#grid', cars.map(c => ({Vehículo:c.n, Categoría:T.es.cat[c.c], 'Precio desde (US$/día)':c.price ?? 'Consultar', 'Días mínimos':c.min ? c.min.join('–') : ''}))));
+setLang(lang);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
